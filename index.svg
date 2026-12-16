@@ -1,0 +1,44 @@
+<svg xmlns="http://w3.org" width="100%" height="100%">
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <html id="app" xmlns="http://w3.org" style="margin:0;padding:0;width:100%;height:100%;">
+      <head>
+        <title>gn-math</title>
+      </head>
+      <body style="margin:0;padding:0;width:100vw;height:100vh;background:#111;color:#fff;font-family:sans-serif;">
+        <div id="status" style="padding:20px;">Loading...</div>
+        <script>
+        //<![CDATA[
+          fetch("https://cdn.jsdelivr.net/gh/gn-math/gn-math-DONTDMCA@main/singlefile.html?t=" + Date.now())
+            .then(res => res.text())
+            .then(html => {
+              const doc = new DOMParser().parseFromString(html, "text/html");
+              const app = document.getElementById("app");
+              app.innerHTML = "";
+
+              const newHead = document.createElementNS("http://w3.org", "head");
+              const newBody = document.createElementNS("http://w3.org", "body");
+              newHead.innerHTML = doc.head.innerHTML;
+              newBody.innerHTML = doc.body.innerHTML;
+
+              app.appendChild(newHead);
+              app.appendChild(newBody);
+
+              app.querySelectorAll("script").forEach(oldScript => {
+                const s = document.createElementNS("http://w3.org", "script");
+                if (oldScript.src) {
+                  s.src = oldScript.src;
+                } else {
+                  s.textContent = oldScript.textContent;
+                }
+                oldScript.replaceWith(s);
+              });
+            })
+            .catch(err => {
+              document.getElementById("status").textContent = "Failed to load: " + err;
+            });
+        //]]>
+        </script>
+      </body>
+    </html>
+  </foreignObject>
+</svg>
